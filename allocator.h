@@ -29,6 +29,9 @@ typedef struct page_s {
 void alloc_init(void);
 page_t* alloc(size_t s);
 uint8_t afree(page_t* page);
+page_t* arealloc(page_t* page, size_t ns);
+
+
 size_t get_free_pages();
 
 uint8_t awrite(page_t* head, size_t offset, const void* src, size_t len);

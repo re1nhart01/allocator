@@ -2,6 +2,8 @@ add_library(allocator STATIC
         allocator.c
         allocator.h
         alloc_size.h
+        pbuffer.c
+        pbuffer.h
 )
 
 

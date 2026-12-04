@@ -58,6 +58,30 @@ page_t* alloc(size_t s) {
     return head;
 }
 
+page_t* arealloc(page_t* page, const size_t ns) {
+    if (ns == 0) return page;
+
+    page_t* new_head = alloc(ns);
+
+    if (new_head == nullptr) {
+        return nullptr;
+    }
+
+    if (page == nullptr) {
+        return new_head;
+    }
+
+    page_t* curr = page;
+
+    while (curr->next != nullptr) {
+        curr = curr->next;
+    }
+
+    curr->next = new_head;
+
+    return page;
+}
+
 uint8_t afree(page_t* page) {
     if (page == nullptr) {
         return STATUS_ERROR;
@@ -176,4 +200,6 @@ size_t get_free_pages(void) {
     return free_pages_count;
 }
 
+#else
+    #error "HEAP_SIZE is not defined. Define it via CMake target_compile_definitions."
 #endif
